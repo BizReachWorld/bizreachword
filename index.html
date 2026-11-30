@@ -25,7 +25,8 @@ footer{background:#101827;color:#b8c4d5;padding:35px 0;margin-top:60px}.foot{dis
 .pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.price-card{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 5px 20px #14203308}.price-card.featured{border:2px solid var(--blue);box-shadow:0 12px 32px #3768f51a}.price-card h3{font:800 17px Manrope;margin:0 0 8px}.price{font:800 32px Manrope;letter-spacing:-1px;margin:14px 0 4px}.price small{font:600 13px 'DM Sans',sans-serif;color:var(--muted);letter-spacing:0}.price-card p{font-size:13px;line-height:1.6;color:var(--muted);min-height:42px}.price-card ul{padding-left:18px;color:#536176;font-size:12px;line-height:1.9}.pricing-note{margin-top:18px;padding:14px 16px;border-radius:12px;background:#eff5ff;color:#405b8a;font-size:13px;line-height:1.6}@media(max-width:900px){.pricing-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:540px){.pricing-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
-<div class="wrap" id="paymentReturnNotice" style="display:none;margin-top:14px"></div>\n<header><div class="wrap nav"><a class="brand" href="#">BizReach<span>World</span></a><nav class="navlinks"><a href="#discover">Discover</a><a href="#how">How it works</a><a href="#advertise">Advertise</a></nav><div class="navright"><button class="btn outline small" id="loginBtn">Log in</button><button class="btn primary small" id="joinBtn">Get started</button></div></div></header>
+<div class="wrap" id="paymentReturnNotice" style="display:none;margin-top:14px"></div>
+<header><div class="wrap nav"><a class="brand" href="#">BizReach<span>World</span></a><nav class="navlinks"><a href="#discover">Discover</a><a href="#how">How it works</a><a href="#advertise">Advertise</a></nav><div class="navright"><button class="btn outline small" id="loginBtn">Log in</button><button class="btn primary small" id="joinBtn">Get started</button></div></div></header>
 <main>
 <div class="hero"><div class="wrap hero-grid"><div><div class="eyebrow"><i class="dot"></i> THE WORLD IS YOUR MARKETPLACE</div><h1>Get your business<br> <em>seen worldwide.</em></h1><p>Discover trusted businesses, explore products and services, and put your brand in front of customers who are ready to connect.</p><div class="hero-actions"><button class="btn primary" id="heroAdvertise">Advertise your business →</button><button class="btn outline" onclick="document.querySelector('#discover').scrollIntoView({behavior:'smooth'})">Explore businesses</button></div></div><div class="hero-card"><div class="hero-card-top"><span>✦ BUSINESS SPOTLIGHT</span><span>BUILT FOR GROWTH</span></div><div class="preview"><div class="preview-icon">🏪</div><div><strong>Your business belongs here</strong><small>Reach customers beyond your neighbourhood</small></div><span class="pill">LIVE</span></div><div class="preview"><div class="preview-icon">🌍</div><div><strong>One marketplace. More opportunity.</strong><small>Products · Services · Businesses</small></div></div><div class="preview"><div class="preview-icon">🚀</div><div><strong>Start with a 3-day free advert</strong><small>Choose a paid plan when you're ready</small></div></div></div></div></div>
 <div class="trust"><div class="wrap trustrow"><span>🌐 Global discovery</span><span>🤝 Direct connections</span><span>📣 Business promotion</span><span>🔒 Account-protected listings</span></div></div>
@@ -41,69 +42,228 @@ footer{background:#101827;color:#b8c4d5;padding:35px 0;margin-top:60px}.foot{dis
 <div class="modal" id="businessModal"><div class="modal-box"><div class="modal-head"><h2>Advertise your business</h2><button class="x" data-close="businessModal">×</button></div><div class="notice">🎉 Start with a free 3-day listing, or choose Low, Medium or Premium promotion for 3 days, 1 week, 2 weeks, 3 weeks or 1 month. Paid checkout is securely processed by Paynow in USD.</div><form id="businessForm"><div class="field"><label>Business name *</label><input id="bizName" required maxlength="100" placeholder="e.g. Craig's Hardware"></div><div class="formrow"><div class="field"><label>Category *</label><select id="bizCategory" required><option value="">Choose category</option><option>Retail</option><option>Food & Drink</option><option>Technology</option><option>Health & Beauty</option><option>Professional Services</option><option>Construction</option><option>Transport</option><option>Education</option><option>Agriculture</option><option>Other</option></select></div><div class="field"><label>Location *</label><input id="bizLocation" required placeholder="City, Country"></div></div><div class="field"><label>What do you offer? *</label><textarea id="bizDescription" required maxlength="1000" placeholder="Describe your products or services…"></textarea></div><div class="formrow"><div class="field"><label>Promotion level *</label><select id="adTier"><option value="free">Free — 3 days ($0)</option><option value="low">Low</option><option value="medium">Medium</option><option value="premium">Premium</option></select></div><div class="field"><label>Duration *</label><select id="adDuration"><option value="3">3 days</option><option value="7">1 week</option><option value="14">2 weeks</option><option value="21">3 weeks</option><option value="30">1 month</option></select></div></div><div class="notice" id="adPricePreview">Your listing is free for 3 days.</div><div class="formrow"><div class="field"><label>Phone / WhatsApp</label><input id="bizPhone" placeholder="+263…"></div><div class="field"><label>Business email</label><input id="bizEmail" type="email" placeholder="you@business.com"></div></div><div class="field"><label>Website or social link (optional)</label><input id="bizWebsite" type="url" placeholder="https://…"></div><div class="field"><label>Advert headline (optional)</label><input id="adTitle" maxlength="120" placeholder="A short message to attract customers"></div><button class="btn primary" id="businessSubmit" style="width:100%">Submit for review →</button><div class="msg" id="businessMsg"></div><p class="hint">By submitting, you confirm that you are authorised to represent this business. Your advert will remain pending until approved.</p></form></div></div>
 
 <div class="modal" id="adminModal"><div class="modal-box"><div class="modal-head"><h2>Admin review</h2><button class="x" data-close="adminModal">×</button></div><p class="hint">Approve genuine business listings. Only your configured administrator account can use this panel.</p><div id="adminList">Loading submissions…</div><div class="msg" id="adminMsg"></div></div></div>
+
 <script>
 (() => {
+'use strict';
 const SUPABASE_URL = 'https://rksczgazvxswqufxtite.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_YY_KJYHo_-Cq5_v_zKEQtw_H1mTcakM';
-const PRICE_TABLE = {low:{3:0.50,7:1,14:3,21:5,30:10},medium:{3:1,7:3,14:6,21:7,30:15},premium:{3:3,7:5,14:8,21:10,30:25}};
 const ADMIN_EMAIL = 'craigtseriwa@gmail.com';
-const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let currentUser = null, authMode = 'signin', businesses = [];
+const PRICE_TABLE = {
+  low:{3:0.50,7:1,14:3,21:5,30:10},
+  medium:{3:1,7:3,14:6,21:7,30:15},
+  premium:{3:3,7:5,14:8,21:10,30:25}
+};
+const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $ = id => document.getElementById(id);
-const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let currentUser=null,authMode='signin',businesses=[];
+
 function openModal(id){$(id).classList.add('open')}
 function closeModal(id){$(id).classList.remove('open')}
+function showAuth(mode='signin'){
+  authMode=mode;
+  $('authTitle').textContent=mode==='signin'?'Welcome back':'Create your account';
+  $('signInTab').classList.toggle('active',mode==='signin');
+  $('signUpTab').classList.toggle('active',mode==='signup');
+  $('nameField').style.display=mode==='signup'?'block':'none';
+  $('authSubmit').textContent=mode==='signin'?'Log in':'Create account';
+  $('authMsg').textContent='';
+  openModal('authModal');
+}
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
-$('year').textContent = new Date().getFullYear();
-function showAuth(mode='signin'){authMode=mode; $('authTitle').textContent=mode==='signin'?'Welcome back':'Create your account';$('signInTab').classList.toggle('active',mode==='signin');$('signUpTab').classList.toggle('active',mode==='signup');$('nameField').style.display=mode==='signup'?'block':'none';$('authSubmit').textContent=mode==='signin'?'Log in':'Create account';$('authMsg').textContent='';openModal('authModal')}
-$('loginBtn').onclick=()=>showAuth('signin');$('joinBtn').onclick=()=>showAuth('signup');$('signInTab').onclick=()=>showAuth('signin');$('signUpTab').onclick=()=>showAuth('signup');
-$('heroAdvertise').onclick=$('listBusinessBtn').onclick=$('ctaAdvertise').onclick=()=>{if(!currentUser){showAuth('signup');return}openModal('businessModal')};
-function updateAdPrice(){const tier=$('adTier').value,days=Number($('adDuration').value);if(tier==='free'){$('adDuration').value='3';$('adDuration').disabled=true;$('adPricePreview').textContent='Free listing — $0.00 USD for 3 days.'}else{$('adDuration').disabled=false;const amount=PRICE_TABLE[tier][days];$('adPricePreview').textContent=tier[0].toUpperCase()+tier.slice(1)+' promotion — 
-$('authForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('authEmail').value.trim(),password=$('authPassword').value;const msg=$('authMsg');msg.textContent='Please wait…';$('authSubmit').disabled=true;try{let result;if(authMode==='signup'){result=await client.auth.signUp({email,password,options:{data:{full_name:$('fullName').value.trim()}}});if(!result.error&&!result.data.session){msg.textContent='Account created. Check your email to confirm it, then log in.';msg.className='msg ok';return}}else result=await client.auth.signInWithPassword({email,password});if(result.error)throw result.error;msg.textContent='Signed in successfully.';msg.className='msg ok';setTimeout(()=>{closeModal('authModal');updateHeader();},500)}catch(err){msg.textContent=err.message||'Could not sign in.'}finally{$('authSubmit').disabled=false}});
-async function loadBusinesses(){const {data,error}=await client.from('businesses').select('id,business_name,category,description,location,phone,email,website').eq('status','approved').order('created_at',{ascending:false}).limit(60);if(error){$('businessGrid').innerHTML='<div class="empty">Marketplace is temporarily unavailable. Please try again shortly.</div>';return}businesses=data||[];renderBusinesses()}
-function renderBusinesses(){const term=$('searchInput').value.trim().toLowerCase(),cat=$('categoryFilter').value;const rows=businesses.filter(b=>(!cat||b.category===cat)&&(!term||[b.business_name,b.category,b.description,b.location].join(' ').toLowerCase().includes(term)));$('businessGrid').innerHTML=rows.length?rows.map(b=>'<article class="business-card"><div class="avatar">🏢</div><h3>'+escapeHTML(b.business_name)+'</h3><div class="meta">'+escapeHTML(b.category||'Business')+' · '+escapeHTML(b.location||'Location not listed')+'</div><p>'+escapeHTML(b.description||'Connect with this business to learn more.')+'</p><div class="contact">'+(b.phone?'☎ '+escapeHTML(b.phone)+'<br>':'')+(b.email?'✉ '+escapeHTML(b.email)+'<br>':'')+(b.website?'<a href="'+escapeHTML(b.website)+'" target="_blank" rel="noopener">Visit website ↗</a>':'')+'</div></article>').join(''):'<div class="empty">No approved businesses match your search yet. Be the first to list your business.</div>'}
-$('searchInput').addEventListener('input',renderBusinesses);$('categoryFilter').addEventListener('change',renderBusinesses);
-async function updateHeader(){const {data}=await client.auth.getUser();currentUser=data.user||null;$('loginBtn').textContent=currentUser?'Sign out':'Log in';$('loginBtn').onclick=async()=>{if(currentUser){await client.auth.signOut();updateHeader()}else showAuth('signin')};$('joinBtn').textContent=currentUser?'My account':'Get started';if(currentUser&&currentUser.email?.toLowerCase()===ADMIN_EMAIL){$('joinBtn').textContent='Admin panel';$('joinBtn').onclick=async()=>{openModal('adminModal');loadAdmin()}}else $('joinBtn').onclick=async()=>{if(currentUser){openModal('businessModal')}else showAuth('signup')}}
-client.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateHeader()});
-$('businessForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser){closeModal('businessModal');showAuth('signin');return}const msg=$('businessMsg');msg.textContent='Submitting your business…';$('businessSubmit').disabled=true;try{const payload={business_name:$('bizName').value.trim(),category:$('bizCategory').value,location:$('bizLocation').value.trim(),description:$('bizDescription').value.trim(),phone:$('bizPhone').value.trim()||null,email:$('bizEmail').value.trim()||null,website:$('bizWebsite').value.trim()||null,owner_id:currentUser.id};const {data:biz,error}=await client.from('businesses').insert(payload).select('id').single();if(error)throw error;const tier=$('adTier').value,days=Number($('adDuration').value);const {data:ad,error:adError}=await client.from('advertisements').insert({business_id:biz.id,owner_id:currentUser.id,plan:tier,quality_tier:tier,duration_days:days,price_usd:tier==='free'?0:PRICE_TABLE[tier][days],currency:'USD',payment_status:tier==='free'?'not_required':'pending',title:$('adTitle').value.trim()||$('bizName').value.trim(),description:$('bizDescription').value.trim()}).select('id').single();if(adError)throw adError;if(tier!=='free'){msg.textContent='Business saved. Connecting to Paynow…';const {data:checkout,error:payError}=await client.functions.invoke('paynow-checkout',{body:{advertisement_id:ad.id,quality_tier:tier,duration_days:days,return_url:window.location.href}});if(payError)throw payError;if(!checkout?.checkout_url)throw new Error(checkout?.error||'Paynow did not return a checkout link.');msg.textContent='Redirecting to Paynow…';window.location.assign(checkout.checkout_url);return}msg.textContent='Submitted! Your free 3-day listing is pending review.';msg.className='msg ok';$('businessForm').reset();updateAdPrice()}catch(err){msg.textContent=err.message||'Submission failed. Please try again.'}finally{$('businessSubmit').disabled=false}});
-async function loadAdmin(){const box=$('adminList');box.textContent='Loading submissions…';const {data,error}=await client.from('businesses').select('id,business_name,category,location,created_at,advertisements(duration_days,quality_tier,price_usd,payment_status)').eq('status','pending').order('created_at',{ascending:true});if(error){box.textContent=error.message;return}if(!data?.length){box.textContent='No pending business submissions.';return}box.innerHTML=data.map(b=>'<div class="admin-item"><div><strong>'+escapeHTML(b.business_name)+'</strong><small>'+escapeHTML(b.category)+' · '+escapeHTML(b.location)+'</small><small>'+escapeHTML(b.advertisements?.[0]?.quality_tier||'free')+' · '+escapeHTML(b.advertisements?.[0]?.duration_days||3)+' days · ).join('');box.querySelectorAll('[data-approve]').forEach(btn=>btn.onclick=()=>approveBusiness(btn.dataset.approve,btn))}
-async function approveBusiness(id,btn){btn.disabled=true;const {data:ads,error:adsError}=await client.from('advertisements').select('id,duration_days,payment_status').eq('business_id',id);if(adsError||!ads?.length){$('adminMsg').textContent=adsError?.message||'No advert found for this business.';btn.disabled=false;return}const unpaid=ads.find(a=>!['paid','not_required'].includes(a.payment_status));if(unpaid){$('adminMsg').textContent='Cannot approve: payment has not been confirmed by Paynow.';btn.disabled=false;return}const now=new Date();const duration=Number(ads[0].duration_days||3);const {error}=await client.from('businesses').update({status:'approved'}).eq('id',id);if(error){$('adminMsg').textContent=error.message;btn.disabled=false;return}const {error:adUpdateError}=await client.from('advertisements').update({status:'approved',starts_at:now.toISOString(),ends_at:new Date(now.getTime()+duration*86400000).toISOString()}).eq('business_id',id);if(adUpdateError){$('adminMsg').textContent=adUpdateError.message;btn.disabled=false;return}$('adminMsg').textContent='Business approved. Advertising period set for '+duration+' days.';$('adminMsg').className='msg ok';loadAdmin();loadBusinesses()}
-async function checkReturnedPayment(){const params=new URLSearchParams(window.location.search);const reference=params.get('payment');if(!reference)return;const box=$('paymentReturnNotice');box.style.display='block';box.className='notice';box.textContent='Checking your Paynow payment…';try{const {data,error}=await client.functions.invoke('paynow-checkout',{body:{action:'check',reference}});if(error)throw error;if(data?.paid){box.textContent='Payment confirmed by Paynow. Your advert is now awaiting administrator review.';box.className='notice'}else{box.textContent='Paynow has not confirmed this payment yet. Please allow a short moment and refresh this page; do not pay again unless Paynow shows the first attempt was cancelled.';box.className='notice'}}catch(err){box.textContent='We could not check the payment status right now. Your payment record is saved; please refresh this page shortly.';box.className='notice'}window.history.replaceState({},document.title,window.location.pathname+window.location.hash)}
-client.auth.getSession().then(async ({data})=>{currentUser=data.session?.user||null;updateHeader();loadBusinesses();await checkReturnedPayment()});
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
+$('year').textContent=new Date().getFullYear();
+$('signInTab').onclick=()=>showAuth('signin');
+$('signUpTab').onclick=()=>showAuth('signup');
+$('loginBtn').onclick=()=>currentUser?client.auth.signOut():showAuth('signin');
+$('joinBtn').onclick=()=>currentUser?openModal('businessModal'):showAuth('signup');
+function startAdvert(){if(!currentUser){showAuth('signup');return}openModal('businessModal')}
+$('heroAdvertise').onclick=$('listBusinessBtn').onclick=$('ctaAdvertise').onclick=startAdvert;
+
+function updateAdPrice(){
+  const tier=$('adTier').value;
+  if(tier==='free'){
+    $('adDuration').value='3';
+    $('adDuration').disabled=true;
+    $('adPricePreview').textContent='Free listing — $0.00 USD for 3 days.';
+    return;
+  }
+  $('adDuration').disabled=false;
+  const days=Number($('adDuration').value);
+  const amount=PRICE_TABLE[tier][days];
+  $('adPricePreview').textContent=tier[0].toUpperCase()+tier.slice(1)+' promotion — $'+amount.toFixed(2)+' USD for '+({3:'3 days',7:'1 week',14:'2 weeks',21:'3 weeks',30:'1 month'}[days])+'. You will continue to Paynow to complete payment.';
+}
+$('adTier').addEventListener('change',updateAdPrice);
+$('adDuration').addEventListener('change',updateAdPrice);
+updateAdPrice();
+
+$('authForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const msg=$('authMsg');
+  $('authSubmit').disabled=true;
+  msg.textContent='Please wait…';
+  try{
+    let result;
+    const email=$('authEmail').value.trim(),password=$('authPassword').value;
+    if(authMode==='signup'){
+      result=await client.auth.signUp({email,password,options:{data:{full_name:$('fullName').value.trim()}}});
+      if(!result.error&&!result.data.session){
+        msg.textContent='Account created. Check your email to confirm it, then log in.';
+        msg.className='msg ok';
+        return;
+      }
+    }else result=await client.auth.signInWithPassword({email,password});
+    if(result.error)throw result.error;
+    msg.textContent='Signed in successfully.';
+    msg.className='msg ok';
+    setTimeout(()=>{closeModal('authModal');refreshHeader()},500);
+  }catch(err){msg.textContent=err.message||'Could not sign in.'}
+  finally{$('authSubmit').disabled=false}
+});
+
+async function loadBusinesses(){
+  const {data,error}=await client.from('businesses')
+    .select('id,business_name,category,description,location,phone,email,website')
+    .eq('status','approved').order('created_at',{ascending:false}).limit(60);
+  if(error){
+    $('businessGrid').innerHTML='<div class="empty">Marketplace is temporarily unavailable. Please try again shortly.</div>';
+    return;
+  }
+  businesses=data||[];
+  renderBusinesses();
+}
+function renderBusinesses(){
+  const term=$('searchInput').value.trim().toLowerCase(),cat=$('categoryFilter').value;
+  const rows=businesses.filter(b=>(!cat||b.category===cat)&&(!term||[b.business_name,b.category,b.description,b.location].join(' ').toLowerCase().includes(term)));
+  $('businessGrid').innerHTML=rows.length?rows.map(b=>
+    '<article class="business-card"><div class="avatar">🏢</div><h3>'+escapeHTML(b.business_name)+'</h3><div class="meta">'+escapeHTML(b.category||'Business')+' · '+escapeHTML(b.location||'Location not listed')+'</div><p>'+escapeHTML(b.description||'Connect with this business to learn more.')+'</p><div class="contact">'+
+    (b.phone?'☎ '+escapeHTML(b.phone)+'<br>':'')+(b.email?'✉ '+escapeHTML(b.email)+'<br>':'')+
+    (b.website?'<a href="'+escapeHTML(b.website)+'" target="_blank" rel="noopener noreferrer">Visit website ↗</a>':'')+
+    '</div></article>').join(''):'<div class="empty">No approved businesses match your search yet. Be the first to list your business.</div>';
+}
+$('searchInput').addEventListener('input',renderBusinesses);
+$('categoryFilter').addEventListener('change',renderBusinesses);
+
+async function refreshHeader(){
+  const {data}=await client.auth.getUser();
+  currentUser=data.user||null;
+  $('loginBtn').textContent=currentUser?'Sign out':'Log in';
+  $('loginBtn').onclick=async()=>{
+    if(currentUser){await client.auth.signOut();await refreshHeader()}
+    else showAuth('signin');
+  };
+  if(currentUser&&currentUser.email?.toLowerCase()===ADMIN_EMAIL){
+    $('joinBtn').textContent='Admin panel';
+    $('joinBtn').onclick=()=>{openModal('adminModal');loadAdmin()};
+  }else{
+    $('joinBtn').textContent=currentUser?'My account':'Get started';
+    $('joinBtn').onclick=()=>currentUser?openModal('businessModal'):showAuth('signup');
+  }
+}
+client.auth.onAuthStateChange(()=>{refreshHeader()});
+
+$('businessForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!currentUser){closeModal('businessModal');showAuth('signin');return}
+  const msg=$('businessMsg');
+  $('businessSubmit').disabled=true;
+  msg.textContent='Submitting your business…';
+  try{
+    const tier=$('adTier').value,days=Number($('adDuration').value);
+    const payload={
+      business_name:$('bizName').value.trim(),category:$('bizCategory').value,
+      location:$('bizLocation').value.trim(),description:$('bizDescription').value.trim(),
+      phone:$('bizPhone').value.trim()||null,email:$('bizEmail').value.trim()||null,
+      website:$('bizWebsite').value.trim()||null,owner_id:currentUser.id
+    };
+    const {data:biz,error}=await client.from('businesses').insert(payload).select('id').single();
+    if(error)throw error;
+    const {data:ad,error:adError}=await client.from('advertisements').insert({
+      business_id:biz.id,owner_id:currentUser.id,plan:tier,quality_tier:tier,
+      duration_days:days,price_usd:tier==='free'?0:PRICE_TABLE[tier][days],
+      currency:'USD',payment_status:tier==='free'?'not_required':'pending',
+      title:$('adTitle').value.trim()||$('bizName').value.trim(),
+      description:$('bizDescription').value.trim()
+    }).select('id').single();
+    if(adError)throw adError;
+    if(tier!=='free'){
+      msg.textContent='Business saved. Connecting to Paynow…';
+      const {data:checkout,error:payError}=await client.functions.invoke('paynow-checkout',{
+        body:{advertisement_id:ad.id,quality_tier:tier,duration_days:days,return_url:window.location.href}
+      });
+      if(payError)throw payError;
+      if(!checkout?.checkout_url)throw new Error(checkout?.error||'Paynow did not return a checkout link.');
+      msg.textContent='Redirecting to Paynow…';
+      window.location.assign(checkout.checkout_url);
+      return;
+    }
+    msg.textContent='Submitted! Your free 3-day listing is pending review.';
+    msg.className='msg ok';
+    $('businessForm').reset();updateAdPrice();
+  }catch(err){msg.textContent=err.message||'Submission failed. Please try again.'}
+  finally{$('businessSubmit').disabled=false}
+});
+
+async function loadAdmin(){
+  const box=$('adminList');box.textContent='Loading submissions…';
+  const {data,error}=await client.from('businesses')
+    .select('id,business_name,category,location,created_at,advertisements(duration_days,quality_tier,price_usd,payment_status)')
+    .eq('status','pending').order('created_at',{ascending:true});
+  if(error){box.textContent=error.message;return}
+  if(!data?.length){box.textContent='No pending business submissions.';return}
+  box.innerHTML=data.map(b=>{
+    const ad=b.advertisements?.[0]||{};
+    return '<div class="admin-item"><div><strong>'+escapeHTML(b.business_name)+'</strong><small>'+
+      escapeHTML(b.category)+' · '+escapeHTML(b.location)+'</small><small>'+
+      escapeHTML(ad.quality_tier||'free')+' · '+escapeHTML(ad.duration_days||3)+' days · $'+
+      Number(ad.price_usd||0).toFixed(2)+' · '+escapeHTML(ad.payment_status||'unknown')+
+      '</small></div><button class="btn primary small" data-approve="'+escapeHTML(b.id)+'">Approve</button></div>';
+  }).join('');
+  box.querySelectorAll('[data-approve]').forEach(btn=>btn.onclick=()=>approveBusiness(btn.dataset.approve,btn));
+}
+async function approveBusiness(id,btn){
+  btn.disabled=true;
+  const {data:ads,error:adsError}=await client.from('advertisements')
+    .select('id,duration_days,payment_status').eq('business_id',id);
+  if(adsError||!ads?.length){
+    $('adminMsg').textContent=adsError?.message||'No advert found for this business.';
+    btn.disabled=false;return;
+  }
+  const unpaid=ads.find(a=>!['paid','not_required'].includes(a.payment_status));
+  if(unpaid){
+    $('adminMsg').textContent='Cannot approve: payment has not been confirmed by Paynow.';
+    btn.disabled=false;return;
+  }
+  const now=new Date(),duration=Number(ads[0].duration_days||3);
+  const {error}=await client.from('businesses').update({status:'approved'}).eq('id',id);
+  if(error){$('adminMsg').textContent=error.message;btn.disabled=false;return}
+  const {error:adUpdateError}=await client.from('advertisements').update({
+    status:'approved',starts_at:now.toISOString(),
+    ends_at:new Date(now.getTime()+duration*86400000).toISOString()
+  }).eq('business_id',id);
+  if(adUpdateError){$('adminMsg').textContent=adUpdateError.message;btn.disabled=false;return}
+  $('adminMsg').textContent='Business approved. Advertising period set for '+duration+' days.';
+  $('adminMsg').className='msg ok';loadAdmin();loadBusinesses();
+}
+async function checkReturnedPayment(){
+  const params=new URLSearchParams(window.location.search),reference=params.get('payment');
+  if(!reference)return;
+  const box=$('paymentReturnNotice');
+  box.style.display='block';box.className='notice';box.textContent='Checking your Paynow payment…';
+  try{
+    const {data,error}=await client.functions.invoke('paynow-checkout',{body:{action:'check',reference}});
+    if(error)throw error;
+    box.textContent=data?.paid?'Payment confirmed by Paynow. Your advert is now awaiting administrator review.':
+      'Paynow has not confirmed this payment yet. Please allow a short moment and refresh this page; do not pay again unless Paynow shows the first attempt was cancelled.';
+  }catch(err){box.textContent='We could not check the payment status right now. Please refresh this page shortly.'}
+  window.history.replaceState({},document.title,window.location.pathname+window.location.hash);
+}
+(async()=>{
+  await refreshHeader();
+  await loadBusinesses();
+  await checkReturnedPayment();
 })();
-</script>
-</body></html>+amount.toFixed(2)+' USD for '+({3:'3 days',7:'1 week',14:'2 weeks',21:'3 weeks',30:'1 month'}[days])+'. You will continue to Paynow to complete payment.'}}
-$('adTier').addEventListener('change',updateAdPrice);$('adDuration').addEventListener('change',updateAdPrice);updateAdPrice();
-$('authForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('authEmail').value.trim(),password=$('authPassword').value;const msg=$('authMsg');msg.textContent='Please wait…';$('authSubmit').disabled=true;try{let result;if(authMode==='signup'){result=await client.auth.signUp({email,password,options:{data:{full_name:$('fullName').value.trim()}}});if(!result.error&&!result.data.session){msg.textContent='Account created. Check your email to confirm it, then log in.';msg.className='msg ok';return}}else result=await client.auth.signInWithPassword({email,password});if(result.error)throw result.error;msg.textContent='Signed in successfully.';msg.className='msg ok';setTimeout(()=>{closeModal('authModal');updateHeader();},500)}catch(err){msg.textContent=err.message||'Could not sign in.'}finally{$('authSubmit').disabled=false}});
-async function loadBusinesses(){const {data,error}=await client.from('businesses').select('id,business_name,category,description,location,phone,email,website').eq('status','approved').order('created_at',{ascending:false}).limit(60);if(error){$('businessGrid').innerHTML='<div class="empty">Marketplace is temporarily unavailable. Please try again shortly.</div>';return}businesses=data||[];renderBusinesses()}
-function renderBusinesses(){const term=$('searchInput').value.trim().toLowerCase(),cat=$('categoryFilter').value;const rows=businesses.filter(b=>(!cat||b.category===cat)&&(!term||[b.business_name,b.category,b.description,b.location].join(' ').toLowerCase().includes(term)));$('businessGrid').innerHTML=rows.length?rows.map(b=>'<article class="business-card"><div class="avatar">🏢</div><h3>'+escapeHTML(b.business_name)+'</h3><div class="meta">'+escapeHTML(b.category||'Business')+' · '+escapeHTML(b.location||'Location not listed')+'</div><p>'+escapeHTML(b.description||'Connect with this business to learn more.')+'</p><div class="contact">'+(b.phone?'☎ '+escapeHTML(b.phone)+'<br>':'')+(b.email?'✉ '+escapeHTML(b.email)+'<br>':'')+(b.website?'<a href="'+escapeHTML(b.website)+'" target="_blank" rel="noopener">Visit website ↗</a>':'')+'</div></article>').join(''):'<div class="empty">No approved businesses match your search yet. Be the first to list your business.</div>'}
-$('searchInput').addEventListener('input',renderBusinesses);$('categoryFilter').addEventListener('change',renderBusinesses);
-async function updateHeader(){const {data}=await client.auth.getUser();currentUser=data.user||null;$('loginBtn').textContent=currentUser?'Sign out':'Log in';$('loginBtn').onclick=async()=>{if(currentUser){await client.auth.signOut();updateHeader()}else showAuth('signin')};$('joinBtn').textContent=currentUser?'My account':'Get started';if(currentUser&&currentUser.email?.toLowerCase()===ADMIN_EMAIL){$('joinBtn').textContent='Admin panel';$('joinBtn').onclick=async()=>{openModal('adminModal');loadAdmin()}}else $('joinBtn').onclick=async()=>{if(currentUser){openModal('businessModal')}else showAuth('signup')}}
-client.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateHeader()});
-$('businessForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser){closeModal('businessModal');showAuth('signin');return}const msg=$('businessMsg');msg.textContent='Submitting your business…';$('businessSubmit').disabled=true;try{const payload={business_name:$('bizName').value.trim(),category:$('bizCategory').value,location:$('bizLocation').value.trim(),description:$('bizDescription').value.trim(),phone:$('bizPhone').value.trim()||null,email:$('bizEmail').value.trim()||null,website:$('bizWebsite').value.trim()||null,owner_id:currentUser.id};const {data:biz,error}=await client.from('businesses').insert(payload).select('id').single();if(error)throw error;const {error:adError}=await client.from('advertisements').insert({business_id:biz.id,owner_id:currentUser.id,plan:'free',payment_status:'pending',title:$('adTitle').value.trim()||$('bizName').value.trim(),description:$('bizDescription').value.trim()});if(adError)throw adError;msg.textContent='Submitted! Your business and advert are pending review. We will show them once approved.';msg.className='msg ok';$('businessForm').reset()}catch(err){msg.textContent=err.message||'Submission failed. Please try again.'}finally{$('businessSubmit').disabled=false}});
-async function loadAdmin(){const box=$('adminList');box.textContent='Loading submissions…';const {data,error}=await client.from('businesses').select('id,business_name,category,location,created_at').eq('status','pending').order('created_at',{ascending:true});if(error){box.textContent=error.message;return}if(!data?.length){box.textContent='No pending business submissions.';return}box.innerHTML=data.map(b=>'<div class="admin-item"><div><strong>'+escapeHTML(b.business_name)+'</strong><small>'+escapeHTML(b.category)+' · '+escapeHTML(b.location)+'</small></div><button class="btn primary small" data-approve="'+b.id+'">Approve</button></div>').join('');box.querySelectorAll('[data-approve]').forEach(btn=>btn.onclick=()=>approveBusiness(btn.dataset.approve,btn))}
-async function approveBusiness(id,btn){btn.disabled=true;const {error}=await client.from('businesses').update({status:'approved'}).eq('id',id);if(error){$('adminMsg').textContent=error.message;btn.disabled=false;return}const {data:ads}=await client.from('advertisements').select('id').eq('business_id',id);if(ads?.length)await client.from('advertisements').update({status:'approved',starts_at:new Date().toISOString(),ends_at:new Date(Date.now()+3*86400000).toISOString()}).eq('business_id',id);$('adminMsg').textContent='Business approved. Free advertising period set for 3 days.';$('adminMsg').className='msg ok';loadAdmin();loadBusinesses()}
-client.auth.getSession().then(({data})=>{currentUser=data.session?.user||null;updateHeader();loadBusinesses()});
-})();
-</script>
-</body></html>+Number(b.advertisements?.[0]?.price_usd||0).toFixed(2)+' · '+escapeHTML(b.advertisements?.[0]?.payment_status||'unknown')+'</small></div><button class="btn primary small" data-approve="'+b.id+'">Approve</button></div>').join('');box.querySelectorAll('[data-approve]').forEach(btn=>btn.onclick=()=>approveBusiness(btn.dataset.approve,btn))}
-async function approveBusiness(id,btn){btn.disabled=true;const {error}=await client.from('businesses').update({status:'approved'}).eq('id',id);if(error){$('adminMsg').textContent=error.message;btn.disabled=false;return}const {data:ads}=await client.from('advertisements').select('id').eq('business_id',id);if(ads?.length)await client.from('advertisements').update({status:'approved',starts_at:new Date().toISOString(),ends_at:new Date(Date.now()+3*86400000).toISOString()}).eq('business_id',id);$('adminMsg').textContent='Business approved. Free advertising period set for 3 days.';$('adminMsg').className='msg ok';loadAdmin();loadBusinesses()}
-client.auth.getSession().then(({data})=>{currentUser=data.session?.user||null;updateHeader();loadBusinesses()});
-})();
-</script>
-</body></html>+amount.toFixed(2)+' USD for '+({3:'3 days',7:'1 week',14:'2 weeks',21:'3 weeks',30:'1 month'}[days])+'. You will continue to Paynow to complete payment.'}}
-$('adTier').addEventListener('change',updateAdPrice);$('adDuration').addEventListener('change',updateAdPrice);
-$('authForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('authEmail').value.trim(),password=$('authPassword').value;const msg=$('authMsg');msg.textContent='Please wait…';$('authSubmit').disabled=true;try{let result;if(authMode==='signup'){result=await client.auth.signUp({email,password,options:{data:{full_name:$('fullName').value.trim()}}});if(!result.error&&!result.data.session){msg.textContent='Account created. Check your email to confirm it, then log in.';msg.className='msg ok';return}}else result=await client.auth.signInWithPassword({email,password});if(result.error)throw result.error;msg.textContent='Signed in successfully.';msg.className='msg ok';setTimeout(()=>{closeModal('authModal');updateHeader();},500)}catch(err){msg.textContent=err.message||'Could not sign in.'}finally{$('authSubmit').disabled=false}});
-async function loadBusinesses(){const {data,error}=await client.from('businesses').select('id,business_name,category,description,location,phone,email,website').eq('status','approved').order('created_at',{ascending:false}).limit(60);if(error){$('businessGrid').innerHTML='<div class="empty">Marketplace is temporarily unavailable. Please try again shortly.</div>';return}businesses=data||[];renderBusinesses()}
-function renderBusinesses(){const term=$('searchInput').value.trim().toLowerCase(),cat=$('categoryFilter').value;const rows=businesses.filter(b=>(!cat||b.category===cat)&&(!term||[b.business_name,b.category,b.description,b.location].join(' ').toLowerCase().includes(term)));$('businessGrid').innerHTML=rows.length?rows.map(b=>'<article class="business-card"><div class="avatar">🏢</div><h3>'+escapeHTML(b.business_name)+'</h3><div class="meta">'+escapeHTML(b.category||'Business')+' · '+escapeHTML(b.location||'Location not listed')+'</div><p>'+escapeHTML(b.description||'Connect with this business to learn more.')+'</p><div class="contact">'+(b.phone?'☎ '+escapeHTML(b.phone)+'<br>':'')+(b.email?'✉ '+escapeHTML(b.email)+'<br>':'')+(b.website?'<a href="'+escapeHTML(b.website)+'" target="_blank" rel="noopener">Visit website ↗</a>':'')+'</div></article>').join(''):'<div class="empty">No approved businesses match your search yet. Be the first to list your business.</div>'}
-$('searchInput').addEventListener('input',renderBusinesses);$('categoryFilter').addEventListener('change',renderBusinesses);
-async function updateHeader(){const {data}=await client.auth.getUser();currentUser=data.user||null;$('loginBtn').textContent=currentUser?'Sign out':'Log in';$('loginBtn').onclick=async()=>{if(currentUser){await client.auth.signOut();updateHeader()}else showAuth('signin')};$('joinBtn').textContent=currentUser?'My account':'Get started';if(currentUser&&currentUser.email?.toLowerCase()===ADMIN_EMAIL){$('joinBtn').textContent='Admin panel';$('joinBtn').onclick=async()=>{openModal('adminModal');loadAdmin()}}else $('joinBtn').onclick=async()=>{if(currentUser){openModal('businessModal')}else showAuth('signup')}}
-client.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateHeader()});
-$('businessForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser){closeModal('businessModal');showAuth('signin');return}const msg=$('businessMsg');msg.textContent='Submitting your business…';$('businessSubmit').disabled=true;try{const payload={business_name:$('bizName').value.trim(),category:$('bizCategory').value,location:$('bizLocation').value.trim(),description:$('bizDescription').value.trim(),phone:$('bizPhone').value.trim()||null,email:$('bizEmail').value.trim()||null,website:$('bizWebsite').value.trim()||null,owner_id:currentUser.id};const {data:biz,error}=await client.from('businesses').insert(payload).select('id').single();if(error)throw error;const {error:adError}=await client.from('advertisements').insert({business_id:biz.id,owner_id:currentUser.id,plan:'free',payment_status:'pending',title:$('adTitle').value.trim()||$('bizName').value.trim(),description:$('bizDescription').value.trim()});if(adError)throw adError;msg.textContent='Submitted! Your business and advert are pending review. We will show them once approved.';msg.className='msg ok';$('businessForm').reset()}catch(err){msg.textContent=err.message||'Submission failed. Please try again.'}finally{$('businessSubmit').disabled=false}});
-async function loadAdmin(){const box=$('adminList');box.textContent='Loading submissions…';const {data,error}=await client.from('businesses').select('id,business_name,category,location,created_at').eq('status','pending').order('created_at',{ascending:true});if(error){box.textContent=error.message;return}if(!data?.length){box.textContent='No pending business submissions.';return}box.innerHTML=data.map(b=>'<div class="admin-item"><div><strong>'+escapeHTML(b.business_name)+'</strong><small>'+escapeHTML(b.category)+' · '+escapeHTML(b.location)+'</small></div><button class="btn primary small" data-approve="'+b.id+'">Approve</button></div>').join('');box.querySelectorAll('[data-approve]').forEach(btn=>btn.onclick=()=>approveBusiness(btn.dataset.approve,btn))}
-async function approveBusiness(id,btn){btn.disabled=true;const {error}=await client.from('businesses').update({status:'approved'}).eq('id',id);if(error){$('adminMsg').textContent=error.message;btn.disabled=false;return}const {data:ads}=await client.from('advertisements').select('id').eq('business_id',id);if(ads?.length)await client.from('advertisements').update({status:'approved',starts_at:new Date().toISOString(),ends_at:new Date(Date.now()+3*86400000).toISOString()}).eq('business_id',id);$('adminMsg').textContent='Business approved. Free advertising period set for 3 days.';$('adminMsg').className='msg ok';loadAdmin();loadBusinesses()}
-client.auth.getSession().then(({data})=>{currentUser=data.session?.user||null;updateHeader();loadBusinesses()});
 })();
 </script>
 </body></html>
