@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="BizReachWorld Connect brings buyers, business owners and opportunity providers together across countries. Submit a business, property or asset opportunity, or tell us what you are looking for.">
+<meta name="theme-color" content="#101827">
+<title>BizReachWorld Connect — Where Opportunities Meet People</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#101827;--ink:#17243a;--blue:#3768f5;--teal:#25c4b8;--paper:#f4f7fb;--muted:#68778d;--line:#e2e8f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit}.wrap{width:min(1080px,calc(100% - 32px));margin:auto}
+header{background:var(--navy);color:white;padding:15px 0}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:20px;font-weight:850;text-decoration:none;letter-spacing:-.6px}.brand span{color:var(--teal)}.navlinks{display:flex;gap:20px;align-items:center}.navlinks a{color:#d9e2ef;text-decoration:none;font-size:14px}.btn{border:0;border-radius:10px;padding:12px 17px;background:var(--blue);color:#fff;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}.btn.alt{background:#eaf0ff;color:#2346ad}.btn.dark{background:#fff;color:var(--navy)}.hero{background:radial-gradient(ellipse at 80% 20%,#2855a566,transparent 42%),linear-gradient(120deg,#101827,#1b3559);color:white;padding:65px 0}.eyebrow{color:#83e4db;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,58px);line-height:1.05;letter-spacing:-2px;margin:15px 0}.hero h1 span{color:#51d4c8}.hero p{max-width:670px;color:#d0d9e6;font-size:17px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:23px}.trust{padding:17px 0;background:#fff;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}.section{padding:48px 0}.head{margin-bottom:22px}.kicker{color:var(--blue);font-weight:850;font-size:12px;letter-spacing:1.2px}.head h2{font-size:30px;letter-spacing:-.8px;margin:6px 0}.head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tile,.panel,.faq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.tile strong{display:block;font-size:16px;margin:8px 0}.tile p{margin:0;color:var(--muted);font-size:13px}.icon{font-size:25px}.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}.tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}.tab.active{background:#eaf0ff;border-color:#c7d5ff;color:#2548b7}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:13px}.field.full{grid-column:1/-1}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:6px;color:#4d5b70}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #d7e0eb;border-radius:9px;background:white;font:inherit;color:var(--ink)}.field textarea{min-height:105px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #cbd8ff;border-color:var(--blue)}.check{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#48576c;margin:12px 0}.check input{margin-top:3px}.hint{font-size:12px;color:var(--muted)}.notice{padding:13px 15px;border-radius:10px;background:#eef5ff;color:#36527e;font-size:13px;margin:14px 0}.success{padding:13px;border-radius:10px;background:#e7f8ef;color:#11633d;display:none;margin-top:12px}.error{color:#b42318;font-size:13px;margin-top:10px}.hidden{display:none!important}.faqgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.faq h3{font-size:15px;margin:0 0 5px}.faq p{margin:0;color:var(--muted);font-size:13px}.adminrow{border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}.adminrow small{display:block;color:var(--muted)}.adminrow select{padding:7px;border:1px solid var(--line);border-radius:8px}footer{background:var(--navy);color:#c2cede;padding:27px 0;margin-top:20px;font-size:13px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.navlinks{display:none}.hero{padding:48px 0}.formgrid,.faqgrid{grid-template-columns:1fr}}@media(max-width:500px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero h1{letter-spacing:-1.2px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">BizReach<span>World</span> Connect</a><nav class="navlinks"><a href="index.html">Main marketplace</a><a href="#opportunities">Submit opportunity</a><a href="#buyers">Find opportunities</a><a href="#how">How it works</a></nav><a class="btn dark" href="#opportunities">Get connected</a></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="eyebrow">International opportunity connection network</div><h1>Where opportunities<br><span>meet the right people.</span></h1><p>BizReachWorld Connect helps business owners, asset owners, buyers and potential partners find each other across borders. Tell us what you have or what you are looking for. Our team reviews submissions and facilitates introductions where appropriate.</p><div class="hero-actions"><a class="btn" href="#opportunities">List an opportunity →</a><a class="btn dark" href="#buyers">I'm looking for an opportunity</a></div></div></section>
+<div class="trust"><div class="wrap">🌍 International enquiries &nbsp; · &nbsp; 🤝 Introductions with consent &nbsp; · &nbsp; 🔎 Manual review before publication &nbsp; · &nbsp; 💬 Email and WhatsApp preferences</div></div>
+<section class="section"><div class="wrap"><div class="head"><div class="kicker">WHAT WE CONNECT</div><h2>One network. Multiple opportunities.</h2><p>Start with a clear description and the country where the opportunity is located.</p></div><div class="grid">
+<div class="tile"><div class="icon">🏠</div><strong>Property opportunities</strong><p>Sales, rentals and commercial property enquiries. Property introductions are referred to appropriately registered local professionals where required.</p></div>
+<div class="tile"><div class="icon">🏢</div><strong>Businesses for sale</strong><p>Connect with people exploring the sale or acquisition of an operating business.</p></div>
+<div class="tile"><div class="icon">🚚</div><strong>Vehicles & equipment</strong><p>Cars, commercial vehicles, machinery and business equipment.</p></div>
+<div class="tile"><div class="icon">🤝</div><strong>Business partnerships</strong><p>Find potential collaborators, suppliers, distributors and operating partners.</p></div>
+<div class="tile"><div class="icon">📈</div><strong>Investment enquiries</strong><p>Share an opportunity or express interest. We do not provide investment advice or guarantee returns.</p></div>
+<div class="tile"><div class="icon">🌐</div><strong>Other opportunities</strong><p>Have another legitimate opportunity? Tell us what it is and where it is based.</p></div>
+</div></div></section>
+<section class="section" id="opportunities" style="background:#edf2f8"><div class="wrap"><div class="head"><div class="kicker">FOR OWNERS & AUTHORISED REPRESENTATIVES</div><h2>Submit an opportunity</h2><p>Basic submissions are free during the launch period. Every submission is reviewed before it can be shared.</p></div><div class="panel">
+<form id="sellerForm"><div class="formgrid">
+<div class="field"><label for="sname">Your full name *</label><input id="sname" maxlength="120" required autocomplete="name"></div>
+<div class="field"><label for="semail">Email address *</label><input id="semail" type="email" maxlength="254" required autocomplete="email"></div>
+<div class="field"><label for="sphone">Phone / WhatsApp *</label><input id="sphone" required maxlength="40" placeholder="+country code"></div>
+<div class="field"><label for="scountry">Opportunity country *</label><input id="scountry" required maxlength="100" placeholder="Country"></div>
+<div class="field"><label for="scity">City / region</label><input id="scity" maxlength="100"></div>
+<div class="field"><label for="stype">Opportunity category *</label><select id="stype" required><option value="">Choose one</option><option>Property</option><option>Business for sale</option><option>Vehicles & equipment</option><option>Business partnership</option><option>Investment opportunity</option><option>Other</option></select></div>
+<div class="field full"><label for="stitle">Opportunity title *</label><input id="stitle" required minlength="5" maxlength="140" placeholder="e.g. Established grocery business for sale in Harare"></div>
+<div class="field full"><label for="sdescription">Description *</label><textarea id="sdescription" required minlength="30" maxlength="3000" placeholder="Describe the opportunity, key details and what kind of interested party you are seeking. Do not include bank details or identity document numbers."></textarea></div>
+<div class="field"><label for="sprice">Asking price (optional)</label><input id="sprice" type="number" min="0" step="0.01"></div>
+<div class="field"><label for="scurrency">Price currency *</label><select id="scurrency"><option>USD</option><option>ZWL</option><option>ZAR</option><option>GBP</option><option>EUR</option><option>BWP</option><option>Other</option></select></div>
+<div class="field"><label for="sreference">Photo / reference link (optional)</label><input id="sreference" type="url" placeholder="https://"></div>
+<div class="field"><label for="spreferred">Preferred contact method *</label><select id="spreferred"><option>Email</option><option>WhatsApp</option><option>Phone</option><option>Either</option></select></div>
+</div>
+<label class="check"><input id="sauthority" type="checkbox" required><span>I confirm that I own this asset or have permission to represent its owner and submit this opportunity.</span></label>
+<label class="check"><input id="sconsent" type="checkbox" required><span>I authorise BizReachWorld Connect to contact me about this submission and to share the opportunity details with interested parties only after review and in line with my consent.</span></label>
+<div class="hint">Please do not submit passports, national ID numbers, bank details or confidential business records. You are responsible for ensuring your listing complies with the laws in the country where the opportunity is located.</div>
+<button class="btn" id="sellerSubmit" type="submit">Submit opportunity for review →</button><div id="sellerSuccess" class="success" role="status">Thank you. Your opportunity has been received and is pending review. Keep your reference details for follow-up.</div><div id="sellerError" class="error" role="alert"></div>
+<input type="text" id="swebsite" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+</form></div></div></section>
+<section class="section" id="buyers"><div class="wrap"><div class="head"><div class="kicker">FOR BUYERS, INVESTORS & PARTNERS</div><h2>Tell us what you are looking for</h2><p>Submit your criteria and we will review it against suitable opportunities in our network.</p></div><div class="panel">
+<form id="buyerForm"><div class="formgrid">
+<div class="field"><label for="bname">Your full name *</label><input id="bname" required maxlength="120"></div>
+<div class="field"><label for="bemail">Email address *</label><input id="bemail" type="email" required maxlength="254"></div>
+<div class="field"><label for="bphone">Phone / WhatsApp *</label><input id="bphone" required maxlength="40" placeholder="+country code"></div>
+<div class="field"><label for="bcountry">Your country *</label><input id="bcountry" required maxlength="100"></div>
+<div class="field"><label for="bcity">Preferred location / region</label><input id="bcity" maxlength="120"></div>
+<div class="field"><label for="binterest">What are you looking for? *</label><select id="binterest" required><option value="">Choose one</option><option>Property</option><option>Business for sale</option><option>Vehicles & equipment</option><option>Business partnership</option><option>Investment opportunity</option><option>Other</option></select></div>
+<div class="field"><label for="bmin">Minimum budget (optional)</label><input id="bmin" type="number" min="0" step="0.01"></div>
+<div class="field"><label for="bmax">Maximum budget (optional)</label><input id="bmax" type="number" min="0" step="0.01"></div>
+<div class="field"><label for="bcurrency">Budget currency *</label><select id="bcurrency"><option>USD</option><option>ZWL</option><option>ZAR</option><option>GBP</option><option>EUR</option><option>BWP</option><option>Other</option></select></div>
+<div class="field"><label for="bpreferred">Preferred contact method *</label><select id="bpreferred"><option>Email</option><option>WhatsApp</option><option>Phone</option><option>Either</option></select></div>
+<div class="field full"><label for="brequirements">Describe what you need *</label><textarea id="brequirements" required minlength="20" maxlength="3000" placeholder="Describe your requirements, preferred location, timeline and any essential criteria."></textarea></div>
+</div>
+<label class="check"><input id="bconsent" type="checkbox" required><span>I authorise BizReachWorld Connect to contact me about relevant opportunities and share my enquiry with a potential match only with appropriate consent.</span></label>
+<div class="hint">Do not submit bank details, passwords or identity document numbers. A submission does not create an offer, contract or investment commitment.</div>
+<button class="btn" id="buyerSubmit" type="submit">Send buyer enquiry →</button><div id="buyerSuccess" class="success" role="status">Thank you. Your enquiry has been received. We will review it and contact you using your preferred method.</div><div id="buyerError" class="error" role="alert"></div>
+<input type="text" id="bwebsite" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+</form></div></div></section>
+<section class="section" id="how" style="background:#edf2f8"><div class="wrap"><div class="head"><div class="kicker">HOW IT WORKS</div><h2>A clear, reviewed introduction process</h2></div><div class="grid"><div class="tile"><div class="icon">01</div><strong>Submit</strong><p>Owners submit a genuine opportunity; buyers describe their requirements.</p></div><div class="tile"><div class="icon">02</div><strong>Review</strong><p>Our team checks completeness, authority claims and suitability. Submission is not a guarantee of verification.</p></div><div class="tile"><div class="icon">03</div><strong>Connect</strong><p>Where appropriate and with permission, we introduce interested parties. They conduct independent checks and negotiate directly.</p></div></div></div></section>
+<section class="section"><div class="wrap"><div class="head"><div class="kicker">COMMON QUESTIONS</div><h2>Before you submit</h2></div><div class="faqgrid"><div class="faq"><h3>Does it cost anything to submit?</h3><p>Basic opportunity and buyer enquiries are free during the launch phase. Any future paid promotion will be clearly disclosed before purchase.</p></div><div class="faq"><h3>Do you own or sell the listed assets?</h3><p>No. BizReachWorld Connect is an introduction and advertising network. The owner and interested party remain responsible for their own transaction.</p></div><div class="faq"><h3>Are opportunities guaranteed or verified?</h3><p>We review submissions, but cannot guarantee ownership, accuracy, condition, title, financial performance or legitimacy. Independently verify every claim.</p></div><div class="faq"><h3>What about property transactions?</h3><p>Property-related introductions will be referred to appropriately registered estate agents or other licensed professionals where local law requires it. We do not act as an unlicensed estate agent.</p></div></div><div class="notice"><strong>Important:</strong> BizReachWorld Connect is not a bank, escrow provider, estate agency, legal adviser or investment adviser. Never send money to us to secure a deal. Do not rely on a listing alone; use qualified local professionals and complete independent due diligence. We do not guarantee a sale, purchase, investment return or successful match.</div></div></section>
+<section class="section" id="admin" style="display:none;background:#fff"><div class="wrap"><div class="head"><div class="kicker">PRIVATE ADMIN</div><h2>Submission inbox</h2><p>Visible only to the authorised administrator account.</p></div><div class="panel"><button class="btn alt" id="refreshAdmin">Refresh inbox</button><button class="btn alt" id="adminSignOut" style="margin-left:8px">Sign out</button><div id="adminInbox" style="margin-top:14px">Loading…</div></div></div></section>
+</main>
+<footer><div class="wrap foot"><div><strong>BizReachWorld Connect</strong><br>Where Opportunities Meet People.</div><div>© <span id="year"></span> BizReachWorld. International enquiries welcome.</div><div><a href="index.html">Main marketplace</a></div></div></footer>
+<script>
+(()=>{'use strict';
+const SUPABASE_URL='https://rksczgazvxswqufxtite.supabase.co';
+const SUPABASE_KEY='sb_publishable_YY_KJYHo_-Cq5_v_zKEQtw_H1mTcakM';
+const ADMIN_EMAIL='craigtseriwa@gmail.com';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+$('year').textContent=new Date().getFullYear();
+const clean=id=>$(id).value.trim();
+const setBusy=(id,busy)=>$(id).disabled=busy;
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function result(success,error,text){$(success).style.display='block';$(error).textContent=text||''}
+$('sellerForm').addEventListener('submit',async e=>{
+ e.preventDefault();$('sellerError').textContent='';$('sellerSuccess').style.display='none';
+ if(clean('swebsite'))return;
+ if(! $('sauthority').checked||!$('sconsent').checked){$('sellerError').textContent='Please confirm the authority and contact permission statements.';return}
+ const price=clean('sprice');
+ if(price&&Number(price)<0){$('sellerError').textContent='Price cannot be negative.';return}
+ setBusy('sellerSubmit',true);
+ try{
+ const {error}=await db.from('deal_opportunities').insert({
+  submitter_name:clean('sname'),submitter_email:clean('semail'),submitter_phone:clean('sphone'),
+  country:clean('scountry'),city:clean('scity')||null,opportunity_type:clean('stype'),
+  title:clean('stitle'),description:clean('sdescription'),asking_price:price?Number(price):null,
+  price_currency:clean('scurrency'),negotiable:false,asset_or_authority_confirmed:true,
+  contact_permission:true,preferred_contact_method:clean('spreferred'),
+  photo_or_reference_url:clean('sreference')||null
+ });
+ if(error)throw error;
+ $('sellerForm').reset();result('sellerSuccess','sellerError','');
+ }catch(err){$('sellerError').textContent=err.message||'Could not submit. Please try again.'}
+ finally{setBusy('sellerSubmit',false)}
+});
+$('buyerForm').addEventListener('submit',async e=>{
+ e.preventDefault();$('buyerError').textContent='';$('buyerSuccess').style.display='none';
+ if(clean('bwebsite'))return;
+ if(!$('bconsent').checked){$('buyerError').textContent='Please confirm the contact permission statement.';return}
+ const min=clean('bmin'),max=clean('bmax');
+ if(min&&max&&Number(min)>Number(max)){$('buyerError').textContent='Minimum budget cannot exceed maximum budget.';return}
+ setBusy('buyerSubmit',true);
+ try{
+ const {error}=await db.from('buyer_enquiries').insert({
+  buyer_name:clean('bname'),email:clean('bemail'),phone_or_whatsapp:clean('bphone'),
+  country:clean('bcountry'),city_or_region:clean('bcity')||null,interested_in:clean('binterest'),
+  requirements:clean('brequirements'),budget_min:min?Number(min):null,budget_max:max?Number(max):null,
+  budget_currency:clean('bcurrency'),preferred_contact_method:clean('bpreferred'),contact_permission:true
+ });
+ if(error)throw error;
+ $('buyerForm').reset();result('buyerSuccess','buyerError','');
+ }catch(err){$('buyerError').textContent=err.message||'Could not submit. Please try again.'}
+ finally{setBusy('buyerSubmit',false)}
+});
+async function refreshAdmin(){
+ const box=$('adminInbox');box.textContent='Loading submissions…';
+ const [o,b]=await Promise.all([
+  db.from('deal_opportunities').select('id,created_at,submitter_name,submitter_email,submitter_phone,country,city,opportunity_type,title,asking_price,price_currency,status').order('created_at',{ascending:false}).limit(100),
+  db.from('buyer_enquiries').select('id,created_at,buyer_name,email,phone_or_whatsapp,country,city_or_region,interested_in,budget_min,budget_max,budget_currency,status').order('created_at',{ascending:false}).limit(100)
+ ]);
+ if(o.error||b.error){box.textContent=(o.error||b.error).message;return}
+ let html='<h3>Opportunity submissions ('+o.data.length+')</h3>';
+ html+=o.data.map(x=>'<div class="adminrow"><div><strong>'+safe(x.title)+'</strong><small>'+safe(x.opportunity_type)+' · '+safe(x.country)+' · '+safe(x.submitter_name)+' · '+safe(x.submitter_email)+' · '+safe(x.submitter_phone||'No phone')+'</small><small>'+(x.asking_price?safe(x.price_currency)+' '+safe(x.asking_price):'Price not stated')+' · '+new Date(x.created_at).toLocaleString()+'</small></div><select data-table="deal_opportunities" data-id="'+safe(x.id)+'"><option '+(x.status==='pending'?'selected':'')+'>pending</option><option '+(x.status==='reviewing'?'selected':'')+'>reviewing</option><option '+(x.status==='approved'?'selected':'')+'>approved</option><option '+(x.status==='rejected'?'selected':'')+'>rejected</option><option '+(x.status==='matched'?'selected':'')+'>matched</option><option '+(x.status==='closed'?'selected':'')+'>closed</option></select></div>').join('');
+ html+='<h3 style="margin-top:28px">Buyer enquiries ('+b.data.length+')</h3>';
+ html+=b.data.map(x=>'<div class="adminrow"><div><strong>'+safe(x.interested_in)+'</strong><small>'+safe(x.buyer_name)+' · '+safe(x.email)+' · '+safe(x.phone_or_whatsapp||'No phone')+'</small><small>'+safe(x.country)+' · '+safe(x.city_or_region||'Any location')+' · '+(x.budget_min||x.budget_max?safe(x.budget_currency)+' '+safe(x.budget_min||'0')+'–'+safe(x.budget_max||'open'):'Budget not stated')+'</small><small>'+safe(x.created_at)+'</small></div><select data-table="buyer_enquiries" data-id="'+safe(x.id)+'"><option '+(x.status==='new'?'selected':'')+'>new</option><option '+(x.status==='reviewing'?'selected':'')+'>reviewing</option><option '+(x.status==='matched'?'selected':'')+'>matched</option><option '+(x.status==='contacted'?'selected':'')+'>contacted</option><option '+(x.status==='closed'?'selected':'')+'>closed</option><option '+(x.status==='spam'?'selected':'')+'>spam</option></select></div>').join('');
+ box.innerHTML=html||'No submissions yet.';
+ box.querySelectorAll('select[data-table]').forEach(sel=>sel.addEventListener('change',async()=>{
+  const {error}=await db.from(sel.dataset.table).update({status:sel.value}).eq('id',sel.dataset.id);
+  if(error){alert('Could not update status: '+error.message);refreshAdmin()}
+ }));
+}
+async function checkAdmin(){
+ const {data}=await db.auth.getUser(),u=data.user;
+ if(u&&u.email&&u.email.toLowerCase()===ADMIN_EMAIL){
+  $('admin').style.display='block';refreshAdmin();
+ }else{
+  $('admin').style.display='none';
+ }
+}
+$('refreshAdmin').onclick=refreshAdmin;
+$('adminSignOut').onclick=async()=>{await db.auth.signOut();$('admin').style.display='none'};
+const adminLink=document.createElement('a');adminLink.href='#admin';adminLink.textContent='Admin sign in';adminLink.style.cssText='display:block;text-align:center;margin:18px auto;color:#65758a;font-size:12px';
+adminLink.onclick=async e=>{
+ e.preventDefault();
+ const email=prompt('Administrator email');
+ if(!email)return;
+ const password=prompt('Administrator password');
+ if(!password)return;
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){alert('Sign in failed: '+error.message);return}
+ await checkAdmin();$('admin').scrollIntoView({behavior:'smooth'});
+};
+document.querySelector('footer .wrap').appendChild(adminLink);
+db.auth.onAuthStateChange(()=>checkAdmin());
+checkAdmin();
+})();
+</script>
+</body></html>
