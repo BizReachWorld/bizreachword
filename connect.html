@@ -152,7 +152,8 @@ $('adminAccessLink').addEventListener('click',()=>{$('admin').style.display='blo
 $('adminLoginForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('adminEmail').value.trim().toLowerCase();const msg=$('adminLoginMessage');msg.textContent='';if(email!==ADMIN_EMAIL){msg.textContent='This email is not authorised for administrator access.';return}setBusy('adminLoginSubmit',true);try{const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.href}});if(error)throw error;msg.textContent='Sign-in link sent. Check your inbox and open the link on this device.'}catch(err){msg.textContent=err.message||'Could not send sign-in link.'}finally{setBusy('adminLoginSubmit',false)}});
 $('refreshAdmin').onclick=refreshAdmin;
 $('adminSignOut').onclick=async()=>{await db.auth.signOut();$('admin').style.display='none'};
-// Admin inbox is disabled until the founder's administrator email is confirmed.\ndb.auth.onAuthStateChange(()=>checkAdmin());
+// Keep the administrator inbox synced with the authenticated session.
+db.auth.onAuthStateChange(()=>checkAdmin());
 checkAdmin();
 })();
 </script>
