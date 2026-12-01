@@ -75,7 +75,7 @@ header{background:var(--navy);color:white;padding:15px 0}.nav{display:flex;align
 (()=>{'use strict';
 const SUPABASE_URL='https://rksczgazvxswqufxtite.supabase.co';
 const SUPABASE_KEY='sb_publishable_YY_KJYHo_-Cq5_v_zKEQtw_H1mTcakM';
-const ADMIN_EMAIL='craigtseriwa@gmail.com';
+const ADMIN_EMAIL='';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 $('year').textContent=new Date().getFullYear();
@@ -142,7 +142,7 @@ async function refreshAdmin(){
 }
 async function checkAdmin(){
  const {data}=await db.auth.getUser(),u=data.user;
- if(u&&u.email&&u.email.toLowerCase()===ADMIN_EMAIL){
+ if(ADMIN_EMAIL&&u&&u.email&&u.email.toLowerCase()===ADMIN_EMAIL){
   $('admin').style.display='block';refreshAdmin();
  }else{
   $('admin').style.display='none';
@@ -150,19 +150,7 @@ async function checkAdmin(){
 }
 $('refreshAdmin').onclick=refreshAdmin;
 $('adminSignOut').onclick=async()=>{await db.auth.signOut();$('admin').style.display='none'};
-const adminLink=document.createElement('a');adminLink.href='#admin';adminLink.textContent='Admin sign in';adminLink.style.cssText='display:block;text-align:center;margin:18px auto;color:#65758a;font-size:12px';
-adminLink.onclick=async e=>{
- e.preventDefault();
- const email=prompt('Administrator email');
- if(!email)return;
- const password=prompt('Administrator password');
- if(!password)return;
- const {error}=await db.auth.signInWithPassword({email,password});
- if(error){alert('Sign in failed: '+error.message);return}
- await checkAdmin();$('admin').scrollIntoView({behavior:'smooth'});
-};
-document.querySelector('footer .wrap').appendChild(adminLink);
-db.auth.onAuthStateChange(()=>checkAdmin());
+// Admin inbox is disabled until the founder's administrator email is confirmed.\ndb.auth.onAuthStateChange(()=>checkAdmin());
 checkAdmin();
 })();
 </script>
