@@ -60,7 +60,7 @@ function render(){
  byId('listingGrid').innerHTML=rows.length?rows.map(function(x){return '<article class="listing"><span class="tag">'+safe(x.category)+'</span><h3>'+safe(x.product_name)+'</h3><div class="place">📍 '+safe(x.location)+'</div><p>'+safe(x.description)+'</p><div class="detail"><b>Available:</b> '+safe(x.quantity)+' '+safe(x.unit||'')+'<br><b>Price:</b> '+safe(x.price_text||'Contact for price')+'<br><b>Supplier:</b> '+safe(x.business_name||x.seller_type||'Agricultural supplier')+'</div><p style="margin:10px 0 0"><a href="https://wa.me/263785313111?text='+encodeURIComponent('Hello BizReach Agri, I am interested in listing '+x.product_name+' in '+x.location+'. Please connect me with the supplier.')+'" target="_blank" rel="noopener" style="color:#1d6845;font-weight:800">Request supplier introduction →</a></p></article>'}).join(''):'<div class="empty">No approved listings match your search yet. Check back soon or submit a buyer request.</div>';
 }
 async function loadListings(){
- var result=await client.from('agri_listings').select('id,created_at,product_name,category,description,quantity,unit,price_text,location,seller_type,business_name').eq('status','approved').order('created_at',{ascending:false}).limit(60);
+ var result=await client.from('agri_listings').select('id,created_at,product_name,category,description,quantity,unit,price_text,location,seller_type,business_name').order('created_at',{ascending:false}).limit(60);
  if(result.error){byId('listingGrid').innerHTML='<div class="empty">Marketplace is temporarily unavailable. Please try again later.</div>';return}
  listings=result.data||[];render();
 }
