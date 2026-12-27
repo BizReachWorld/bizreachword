@@ -77,7 +77,7 @@ async function submit(formId,table,mapper,msgId,after){
 submit('supplierForm','agri_listings',function(d){
  var id=crypto.randomUUID();
  window.__lastAgriListingId=id;
- return {id:id,product_name:d.product,category:d.category,seller_type:d.seller_type,business_name:d.business_name||null,description:d.description,quantity:d.quantity,unit:d.unit,price_text:d.price||null,location:d.location,status:'pending'};
+ return {id:id,product_name:d.product,category:d.category,seller_type:d.seller_type,business_name:d.business_name||null,description:d.description,quantity:d.quantity,unit:d.unit,price_text:d.price||null,location:d.location,contact_name:d.contact_name,phone:d.phone,whatsapp:d.whatsapp||null,email:d.email||null,consent:true,status:'pending',featured:false};
 },'supplierMsg');
 submit('buyerForm','agri_buy_requests',function(d){return {product_name:d.product,quantity:d.quantity,buyer_type:d.buyer_type,location:d.location,target_price:d.target_price||null,needed_by:d.needed_by,notes:d.notes||null,contact_name:d.contact_name,phone:d.phone,whatsapp:d.whatsapp||null,status:'pending'}},'buyerMsg');
 submit('promoForm','agri_promotions',function(d){return {business_name:d.business_name,category:d.category,promotion_text:d.promotion_text,contact_name:d.contact_name,phone:d.phone,requested_package:d.package, status:'pending'}},'promoMsg');
