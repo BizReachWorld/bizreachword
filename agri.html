@@ -66,9 +66,9 @@ function refreshAccountUI(){
  byId('accountBtn').textContent=signed?'My account':'Log in / Register';
  byId('accountForm').style.display=signed?'none':'block';
  byId('accountSwitch').style.display=signed?'none':'inline-block';
- byId('nameField').style.display=accountMode==='signup'?'block':'none';
+ byId('nameField').style.display=accountMode==='signup'?'block':'none';byId('accountName').required=accountMode==='signup';
  byId('accountTitle').textContent=signed?'Your BizReach Agri account':(accountMode==='signup'?'Create your BizReach Agri account':'Log in to BizReach Agri');
- byId('accountSubmit').textContent=accountMode==='signup'?'Create account':'Log in';
+ byId('accountSubmit').textContent=accountMode==='signup'?'Create account':'Log in';byId('accountSwitch').textContent=accountMode==='signup'?'Already registered? Log in':'Need an account? Register';
  byId('signedInPanel').style.display=signed?'block':'none';
  byId('signedInText').textContent=signed?'Signed in as '+currentUser.email+'. Your directory account will also be used by the future BizReach Agri app.':'';
 }
