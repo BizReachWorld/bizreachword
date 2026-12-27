@@ -48,7 +48,8 @@ footer{background:#102f22;color:#d9e6dc;padding:28px 0;margin-top:30px}.foot{dis
 'use strict';
 var SUPABASE_URL='https://rksczgazvxswqufxtite.supabase.co';
 var SUPABASE_KEY='sb_publishable_YY_KJYHo_-Cq5_v_zKEQtw_H1mTcakM';
-var client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);\nvar currentUser=null,pendingOpen=null,accountMode='signup';
+var client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var currentUser=null,pendingOpen=null,accountMode='signup';
 var byId=function(id){return document.getElementById(id)};
 byId('year').textContent=new Date().getFullYear();
 var installPrompt=null,installButton=byId('installAppBtn'),installHelp=byId('installHelp');
@@ -128,7 +129,9 @@ submit('supplierForm','agri_listings',function(d){
 },'supplierMsg');
 submit('buyerForm','agri_buy_requests',function(d){return {product_name:d.product,quantity:d.quantity,buyer_type:d.buyer_type,location:d.location,target_price:d.target_price||null,needed_by:d.needed_by,notes:d.notes||null,contact_name:d.contact_name,phone:d.phone,whatsapp:d.whatsapp||null,consent:true,status:'pending'}},'buyerMsg');
 submit('promoForm','agri_promotions',function(d){return {business_name:d.business_name,category:d.category,promotion_text:d.promotion_text,contact_name:d.contact_name,phone:d.phone,requested_package:d.package,consent:true,status:'pending'}},'promoMsg');
-loadListings();\nrefreshAccountUI();\nif('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./agri-sw.js').catch(function(){});})}
+loadListings();
+refreshAccountUI();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./agri-sw.js').catch(function(){});})}
 })();
 </script>
 </body>
