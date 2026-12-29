@@ -14,8 +14,8 @@
 <p class="muted" style="font-size:11px;margin-top:20px">BizReach Finance HQ · USD reporting · Payment status is updated from verified Paynow responses where checkout is integrated.</p></main>
 <script>
 (()=>{'use strict';
-const URL='https://rksczgazvxswqufxtite.supabase.co',KEY='sb_publishable_YY_KJYHo_-Cq5_v_zKEQtw_H1mTcakM';
-const db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id);let payments=[],withdrawals=[];
+const SUPABASE_URL='https://rksczgazvxswqufxtite.supabase.co',KEY='sb_publishable_YY_KJYHo_-Cq5_v_zKEQtw_H1mTcakM';
+const db=window.supabase.createClient(SUPABASE_URL,KEY),$=id=>document.getElementById(id);let payments=[],withdrawals=[];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const usd=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(n||0));
 async function authorised(){const {data:{user}}=await db.auth.getUser();if(!user)return false;const {data,error}=await db.rpc('is_bizreach_admin');return !error&&data===true}
